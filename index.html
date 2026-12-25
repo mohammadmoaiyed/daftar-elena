@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><title>دفتر من</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#06182c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='18' fill='%23ffc93c'/><circle cx='14' cy='17' r='2.5'/><circle cx='26' cy='17' r='2.500'/><path d='M16 22h8l-4 6z' fill='%23f2792b'/></svg>">
+<style id="ls">body{margin:0;min-height:100vh;display:grid;place-items:center;background:#06182c;color:#f0f8ff;font:18px/1.9 Tahoma,sans-serif}form{width:min(340px,88vw);text-align:center}svg{width:110px}h1{font-size:26px;margin:4px 0}label{display:block;color:#b2d0e6}input{box-sizing:border-box;width:100%;font-size:26px;text-align:center;letter-spacing:2px;padding:10px;border-radius:18px;border:3px solid #2f6a98;background:#0e2f50;color:#f0f8ff;margin:10px 0}button{width:100%;min-height:54px;border:0;border-radius:27px;background:#6fd0ff;color:#04233c;font:700 20px Tahoma,sans-serif;cursor:pointer}button:disabled{opacity:.6}p{min-height:34px;color:#ff9a8c;margin:8px 0}:focus-visible{outline:3px solid #ffd257;outline-offset:2px}</style>
+</head>
+<body>
+<form id="f"><svg viewBox="-20 -24 42 42" aria-hidden="true"><ellipse rx="15" ry="14" fill="#ffc93c"/><path d="M-3-13q3-8 6 0" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/><circle cx="-6" cy="-3" r="2" fill="#21323f"/><circle cx="5" cy="-3" r="2" fill="#21323f"/><path d="M-4 1h7l-3.500 5z" fill="#f2792b"/></svg>
+<h1>سلام!</h1><label for="p">رمز دفترت را بنویس</label><input id="p" inputmode="numeric" autocomplete="off" dir="ltr"><button id="b">باز کن</button><p id="e" role="alert"></p></form>
+<script>
+(()=>{const SALT='HFx8Va9eL94asZU/75fqKQ==',ITER=600000,KS='elena-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error('net');return r.arrayBuffer()};
+const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));
+const open=async(k,b)=>{const m=JSON.parse(new TextDecoder().decode(await dec(k,b))),url={};
+ for(const i in m.img)url[i]=URL.createObjectURL(new Blob([un(m.img[i])],{type:'image/webp'}));
+ const sub=s=>{for(const i in url)s=s.split('../'+i).join(url[i]).split(i).join(url[i]);return s};
+ window.__audio=async f=>dec(k,await get('d/'+m.map[f]+'.bin'));
+ document.title=m.title;$('ls').remove();const l=document.createElement('link');l.rel='stylesheet';l.href=m.fonts;const s=document.createElement('style');s.textContent=sub(m.css);document.head.append(l,s);document.body.innerHTML=m.body;
+ for(const[n,j]of m.js){const x=document.createElement('script');x.textContent=sub(j)+'\n//# sourceURL='+n;document.body.append(x)}};
+const say=(t,off)=>{$('e').textContent=t;$('b').disabled=!!off;$('b').textContent=off?'صبر کن…':'باز کن'};
+const main=()=>get('d/main.bin');
+$('f').onsubmit=async v=>{v.preventDefault();const p=$('p').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');if(!p)return say('رمز را بنویس.');say('',true);let b;try{b=await main()}catch{return say('اینترنت را بررسی کن و دوباره بزن.')}
+ try{const kk=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:ITER},kk,256)),k=await imp(raw);await dec(k,b);try{localStorage.setItem(KS,btoa(String.fromCharCode(...raw)))}catch{}await open(k,b)}catch{say('این رمز درست نیست. یک بار دیگر امتحان کن.')}};
+(async()=>{let s;try{s=localStorage.getItem(KS)}catch{}if(!s)return;say('',true);let b;try{b=await main()}catch{return say('اینترنت را بررسی کن و صفحه را دوباره باز کن.')}try{const k=await imp(un(s));await open(k,b)}catch{try{localStorage.removeItem(KS)}catch{}say('')}})();
+})();
+</script>
+</body>
+</html>
