@@ -12,12 +12,12 @@
 <script>
 (()=>{const SALT='HFx8Va9eL94asZU/75fqKQ==',ITER=600000,KS='elena-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error('net');return r.arrayBuffer()};
+const get=async u=>{const r=await fetch(u,{cache:'no-cache',signal:AbortSignal.timeout?.(45000)});if(!r.ok)throw Error('net');return r.arrayBuffer()};
 const dec=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));
 const open=async(k,b)=>{const m=JSON.parse(new TextDecoder().decode(await dec(k,b))),url={};
  for(const i in m.img)url[i]=URL.createObjectURL(new Blob([un(m.img[i])],{type:'image/webp'}));
  const sub=s=>{for(const i in url)s=s.split('../'+i).join(url[i]).split(i).join(url[i]);return s};
- window.__audio=async f=>dec(k,await get('d/'+m.map[f]+'.bin'));
+ window.__aurl=f=>'d/'+m.map[f]+'.bin';window.__adec=b=>dec(k,b);
  document.title=m.title;$('ls').remove();const l=document.createElement('link');l.rel='stylesheet';l.href=m.fonts;const s=document.createElement('style');s.textContent=sub(m.css);document.head.append(l,s);document.body.innerHTML=m.body;
  for(const[n,j]of m.js){const x=document.createElement('script');x.textContent=sub(j)+'\n//# sourceURL='+n;document.body.append(x)}};
 const say=(t,off)=>{$('e').textContent=t;$('b').disabled=!!off;$('b').textContent=off?'صبر کن…':'باز کن'};
